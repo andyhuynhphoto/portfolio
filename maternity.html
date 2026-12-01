@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Maternity Photography | Andy Tac</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .portfolio-page {
+      padding: 120px 7% 80px;
+    }
+
+    .portfolio-page > h1 {
+      font-size: clamp(55px, 9vw, 140px);
+      font-weight: 400;
+      line-height: 1;
+      margin: 0 0 50px;
+      letter-spacing: -4px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #888;
+      margin-bottom: 100px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .project-card {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: #161616;
+    }
+
+    .project-card img {
+      width: 100%;
+      aspect-ratio: 1 / 0.87;
+      object-fit: cover;
+      display: block;
+      transition: transform .7s ease, opacity .7s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.035);
+      opacity: .75;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.4),
+        transparent 55%
+      );
+      pointer-events: none;
+    }
+
+    .project-info {
+      position: absolute;
+      left: 35px;
+      bottom: 35px;
+      z-index: 2;
+    }
+
+    .project-info h2 {
+      font-size: clamp(25px, 3vw, 45px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .portfolio-page {
+        padding: 100px 5% 50px;
+      }
+
+      .portfolio-page > h1 {
+        font-size: 55px;
+        letter-spacing: -2px;
+        margin-bottom: 30px;
+      }
+
+      .page-subtitle {
+        margin-bottom: 60px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-info {
+        left: 20px;
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Andy Tac Logo" class="header-logo">
+      <span>ANDY TAC</span>
+    </a>
+
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="portfolio-page">
+
+      <h1>Maternity</h1>
+
+      <p class="page-subtitle">
+        Maternity Photography.
+      </p>
+
+      <div class="project-grid" id="project-grid"></div>
+
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Andy Tac</span>
+    <span>Toronto, Canada</span>
+  </footer>
+
+  <script src="projects.js"></script>
+
+  <script>
+    const grid = document.getElementById("project-grid");
+
+    maternityProjects.forEach(project => {
+
+      const card = document.createElement("a");
+
+      card.className = "project-card";
+      card.href = "project.html?project=" + project.slug;
+
+      card.innerHTML = `
+        <img src="${project.cover}" alt="${project.title}">
+        <div class="project-info">
+          <h2>${project.title}</h2>
+        </div>
+      `;
+
+      grid.appendChild(card);
+
+    });
+  </script>
+
+</body>
+</html>
