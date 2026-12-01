@@ -31,8 +31,8 @@
     </h1>
 
     <p id="project-subtitle">
-      Portrait photography by Andy Tac.
-    </p>
+  Photography by Andy Tac.
+</p>
 
   </header>
 
@@ -103,14 +103,15 @@
     const slug = params.get("project");
 
 
-    const allProjects = [
+   const allProjects = [
   ...portraitProjects.studio,
   ...portraitProjects.outdoor,
   ...coupleProjects,
   ...weddingProjects,
-  ...familyProjects
+  ...familyProjects,
+  ...preWeddingProjects,
+  ...maternityProjects
 ];
-
 
     const project = allProjects.find(
   item => item.slug === slug
