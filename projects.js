@@ -83,3 +83,36 @@ const familyProjects = [
     cover: "images/family/minjoo-kim-family/cover.jpeg"
   }
 ];
+const preWeddingProjects = [
+  {
+    title: "Phat & Hanh",
+    slug: "pre-wedding-phat-hanh",
+    cover: "images/pre-wedding/phat-hanh/cover.jpeg"
+  },
+
+  {
+    title: "Nhi & Tuan",
+    slug: "pre-wedding-nhi-tuan",
+    cover: "images/pre-wedding/nhi-tuan/cover.jpeg"
+  }
+];
+
+const maternityProjects = [
+  {
+    title: "Minji's Family",
+    slug: "maternity-minji-family",
+    cover: "images/maternity/minji-family/cover.jpeg"
+  },
+
+  {
+    title: "Anh Phuong's Family",
+    slug: "maternity-anh-phuong-family",
+    cover: "images/maternity/anh-phuong-family/cover.jpeg"
+  },
+
+  {
+    title: "Anh Phuong's Gender Reveal",
+    slug: "anh-phuong-gender-reveal",
+    cover: "images/maternity/anh-phuong-gender-reveal/cover.jpeg"
+  }
+];
