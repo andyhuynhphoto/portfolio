@@ -148,28 +148,34 @@
 
       for (let i = 1; i <= 50; i++) {
 
-        const image = document.createElement("img");
+  const image = document.createElement("img");
 
-        const number =
-          String(i).padStart(2, "0");
+  const number = String(i).padStart(2, "0");
 
-        image.src =
-          folder + "/" + number + ".jpeg";
+  image.alt = project.title + " photography by Andy Tac";
 
-        image.alt =
-          project.title + " photography by Andy Tac";
+  image.loading = "lazy";
 
-        image.loading = "lazy";
+  image.onerror = function() {
 
+    if (i < 10 && !this.dataset.retried) {
 
-        image.onerror = function() {
-          this.remove();
-        };
+      this.dataset.retried = "true";
+      this.src = folder + "/" + i + ".jpeg";
 
+    } else {
 
-        gallery.appendChild(image);
+      this.remove();
 
-      }
+    }
+
+  };
+
+  image.src = folder + "/" + number + ".jpeg";
+
+  gallery.appendChild(image);
+
+}
 
     }
 
