@@ -146,11 +146,21 @@
         );
 
 
-      for (let i = 1; i <= 50; i++) {
+ 
+for (let i = 1; i <= 50; i++) {
 
   const image = document.createElement("img");
 
   const number = String(i).padStart(2, "0");
+
+  const possibleNames = [...new Set([
+    number + ".jpeg",
+    i + ".jpeg",
+    "%20" + number + ".jpeg",
+    "%20" + i + ".jpeg"
+  ])];
+
+  let attempt = 0;
 
   image.alt = project.title + " photography by Andy Tac";
 
@@ -158,10 +168,11 @@
 
   image.onerror = function() {
 
-    if (i < 10 && !this.dataset.retried) {
+    attempt++;
 
-      this.dataset.retried = "true";
-      this.src = folder + "/" + i + ".jpeg";
+    if (attempt < possibleNames.length) {
+
+      this.src = folder + "/" + possibleNames[attempt];
 
     } else {
 
@@ -171,7 +182,7 @@
 
   };
 
-  image.src = folder + "/" + number + ".jpeg";
+  image.src = folder + "/" + possibleNames[0];
 
   gallery.appendChild(image);
 
